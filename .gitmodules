@@ -1,0 +1,6 @@
+[submodule "user-service"]
+	path = user-service
+	url = https://github.com/mavryk256/user-service
+[submodule "auth-service"]
+	path = auth-service
+	url = https://github.com/mavryk256/auth-service
