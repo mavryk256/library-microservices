@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: lib-service-auth
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${LIB_EMAIL_USERNAME}
+    password: ${LIB_MAIL_PASSWPRD}
+    properties:
+      mail:
+        SMTP:
+          auth: true
+          STARTTLS:
+            enable: true
+            required: true
+          connection-timeout: 5000
+          timeout: 5000
+          write-timeout: 5000
+
+
+app:
+  auth:
+    tokenExpiration: 120000
+    tokenExpirationMsec: 86400000
+    refreshTokenExpiration: 864000000
+    tokenSecret: ${TOKEN_SECRET_KEY}
+
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+
+lib:
+  admin:
+    email: ${LIB_ADMIN_EMAIL}
+    password: ${LIB_ADMIN_PASSWORD}
+
+
+
+server:
+  port: 8080
